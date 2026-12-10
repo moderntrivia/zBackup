@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>zBackup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <div class="window-controls" aria-label="Window controls">
+      <button class="window-control minimize" id="window-minimize" title="Minimize" aria-label="Minimize">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg>
+      </button>
+      <button class="window-control maximize" id="window-maximize" title="Maximize" aria-label="Maximize">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx=".5"></rect></svg>
+      </button>
+      <button class="window-control close" id="window-close" title="Close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+      </button>
+    </div>
+    <header class="topbar">
+      <div class="brand">
+        <h1>zBackup</h1>
+        <span id="version">version 1.3.7</span>
+      </div>
+      <p class="last-backup" id="last-backup">Last Backup on Never</p>
+    </header>
+
+    <section class="workspace" aria-label="Backup folders and destination">
+      <section class="folder-panel master-panel" aria-labelledby="master-title">
+        <div class="panel-heading">
+          <h2 id="master-title">Master</h2>
+          <div class="folder-actions">
+            <button class="icon-button" id="add-folder" aria-label="Add folder" title="Add folder">+</button>
+            <button class="icon-button remove-button" id="remove-folder" aria-label="Remove selected folder" title="Remove selected folder" disabled>−</button>
+          </div>
+        </div>
+        <p class="drive-name" id="source-drive">No source drive</p>
+        <div class="folder-list" id="master-list" role="listbox" aria-label="Folders selected for backup"></div>
+      </section>
+
+      <section class="action-area" aria-label="Start backup">
+        <button id="backup-button" class="q-button" aria-label="Start backup" title="Start backup">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="q-ring" cx="80" cy="80" r="68"></circle>
+            <circle class="q-letter-ring" cx="80" cy="80" r="46"></circle>
+            <path class="q-mark" d="M80 126 V80 M70 92 L80 80 L90 92"></path>
+          </svg>
+        </button>
+      </section>
+
+      <section class="folder-panel destination-panel" aria-labelledby="destination-title">
+        <div class="panel-heading destination-heading">
+          <h2 id="destination-title">Backup</h2>
+          <label class="drive-select-wrap">
+            <span class="sr-only">Backup drive</span>
+            <select id="drive-select" aria-label="Backup drive">
+              <option value="">Select a drive</option>
+            </select>
+          </label>
+        </div>
+        <p class="drive-name" id="destination-drive">Select a backup drive</p>
+        <div class="folder-list destination-list" id="backup-list" role="list" aria-label="zBackup contents"></div>
+      </section>
+    </section>
+    <section class="progress-panel" id="progress-panel" aria-live="polite">
+      <div class="progress-meta">
+        <span class="progress-label" id="progress-label"></span>
+        <span class="progress-count" id="progress-count"></span>
+      </div>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Backup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="backup-status" id="backup-status" aria-live="polite"></div>
+    </section>
+    <div class="live-status" id="live-status" aria-live="polite"></div>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
+
+
+
+
+
